@@ -1,0 +1,32 @@
+[package]
+name = "thumbnailer"
+description = "Thumbnailer for 3MF files (freedesktop thumbnailer spec)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "vitrine-thumbnailer"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+env_logger.workspace = true
+image.workspace = true
+lexopt.workspace = true
+log.workspace = true
+render.workspace = true
+threemf.workspace = true
+
+[dev-dependencies]
+zip.workspace = true
+
+[lints]
+workspace = true

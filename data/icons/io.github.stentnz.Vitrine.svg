@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Isometric cube on a build plate -->
+  <path d="M10 92 64 120 118 92 64 64Z" fill="#3d3846"/>
+  <path d="M64 12 108 34 64 56 20 34Z" fill="#ffbe6f"/>
+  <path d="M20 34 64 56 64 108 20 86Z" fill="#e66100"/>
+  <path d="M108 34 64 56 64 108 108 86Z" fill="#f6a24a"/>
+  <path d="M64 56v52M20 34l44 22 44-22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round"/>
+</svg>

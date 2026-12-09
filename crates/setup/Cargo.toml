@@ -1,0 +1,35 @@
+[package]
+name = "setup"
+description = "Self-contained per-user installer for vitrine on Windows"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+# Built by windows/package.ps1 with VITRINE_SETUP_PAYLOAD pointing at the
+# release binaries, which get embedded. Without it the installer builds but
+# refuses to run (keeps `cargo build --workspace` working).
+[[bin]]
+name = "vitrine-setup"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+winreg = "0.56.0"
+
+# Embeds the Windows icon/version resource; build.rs uses it only for Windows targets
+# (also when cross-compiling from Linux with MinGW).
+[build-dependencies]
+embed-resource = "3.0.12"
+
+[lints]
+workspace = true

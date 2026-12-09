@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.stentnz.Vitrine</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>Vitrine</name>
+  <summary>Quickly preview 3D models</summary>
+  <description>
+    <p>
+      Shows 3MF files from Bambu Studio, OrcaSlicer, PrusaSlicer, Cura and CAD
+      tools as thumbnails in the file manager and in a minimal 3D viewer.
+      No settings.
+    </p>
+  </description>
+  <developer id="io.github.stentnz">
+    <name>STNG</name>
+  </developer>
+  <url type="homepage">https://github.com/StentNZ/vitrine</url>
+  <url type="bugtracker">https://github.com/StentNZ/vitrine/issues</url>
+  <launchable type="desktop-id">io.github.stentnz.Vitrine.desktop</launchable>
+  <provides>
+    <binary>vitrine</binary>
+    <binary>vitrine-thumbnailer</binary>
+    <mediatype>model/3mf</mediatype>
+  </provides>
+  <content_rating type="oars-1.1"/>
+</component>

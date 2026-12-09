@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Vitrine
+GenericName=3D Model Viewer
+GenericName[ru]=Просмотр 3D-моделей
+GenericName[uk]=Перегляд 3D-моделей
+Comment=Quickly preview 3D models
+Comment[ru]=Быстрый просмотр 3D-моделей
+Comment[uk]=Швидкий перегляд 3D-моделей
+Exec=vitrine %f
+Icon=io.github.stentnz.Vitrine
+Terminal=false
+Categories=Graphics;3DGraphics;Viewer;
+MimeType=model/3mf;application/vnd.ms-3mfdocument;
+Keywords=3mf;3d;print;slicer;model;stl;
+StartupNotify=true
+SingleMainWindow=false

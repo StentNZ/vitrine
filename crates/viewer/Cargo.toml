@@ -1,0 +1,74 @@
+[package]
+name = "viewer"
+description = "Quick 3D model viewer: 3MF for now (GTK4 on Linux, native window on Windows)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[[bin]]
+name = "vitrine"
+path = "src/main.rs"
+
+[dependencies]
+bytemuck.workspace = true
+env_logger.workspace = true
+glam.workspace = true
+glow.workspace = true
+log.workspace = true
+threemf.workspace = true
+
+[target.'cfg(not(windows))'.dependencies]
+adw = { workspace = true }
+gtk.workspace = true
+libloading.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+glutin.workspace = true
+glutin-winit.workspace = true
+raw-window-handle.workspace = true
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+winit.workspace = true
+
+# Embeds the Windows icon/version resource; build.rs uses it only for Windows targets
+# (also when cross-compiling from Linux with MinGW).
+[build-dependencies]
+embed-resource = "3.0.12"
+
+[lints]
+workspace = true
+
+# `make deb` — one package with the viewer and the thumbnailer.
+[package.metadata.deb]
+name = "vitrine"
+maintainer = "STNG"
+copyright = "STNG"
+license-file = ["../../LICENSE", "0"]
+extended-description = """\
+Shows 3MF files (Bambu Studio, OrcaSlicer, PrusaSlicer, Cura, CAD exports) as \
+thumbnails in Nautilus and opens them in a minimal 3D viewer. No settings."""
+section = "graphics"
+priority = "optional"
+depends = "$auto"
+# Renamed from 3mfview: installing vitrine replaces it.
+conflicts = "3mfview"
+replaces = "3mfview"
+assets = [
+    ["target/release/vitrine", "usr/bin/", "755"],
+    ["target/release/vitrine-thumbnailer", "usr/bin/", "755"],
+    ["../../data/vitrine.thumbnailer", "usr/share/thumbnailers/", "644"],
+    ["../../data/io.github.stentnz.Vitrine.desktop", "usr/share/applications/", "644"],
+    ["../../data/io.github.stentnz.Vitrine.metainfo.xml", "usr/share/metainfo/", "644"],
+    ["../../data/icons/io.github.stentnz.Vitrine.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["../../NOTICE", "usr/share/doc/vitrine/", "644"],
+]

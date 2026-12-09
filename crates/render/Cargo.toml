@@ -1,0 +1,17 @@
+[package]
+name = "render"
+description = "CPU rasterizer producing preview images of 3MF scenes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+glam.workspace = true
+threemf.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=/usr/bin/vitrine-thumbnailer
+Exec=/usr/bin/vitrine-thumbnailer -s %s %i %o
+MimeType=model/3mf;application/vnd.ms-3mfdocument;

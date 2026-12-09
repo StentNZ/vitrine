@@ -1,0 +1,81 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/threemf",
+    "crates/render",
+    "crates/thumbnailer",
+    "crates/viewer",
+    "crates/winthumb",
+    "crates/setup",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+repository = "https://github.com/StentNZ/vitrine"
+authors = ["STNG"]
+
+[workspace.dependencies]
+threemf = { path = "crates/threemf" }
+render = { path = "crates/render" }
+thumbnailer = { path = "crates/thumbnailer" }
+
+anyhow = "1.0.105"
+env_logger = { version = "0.11.12", default-features = false, features = ["auto-color"] }
+glam = "0.34.3"
+glow = "0.18.0"
+gtk = { version = "0.11.5", package = "gtk4", features = ["v4_12"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+adw = { version = "0.9.2", package = "libadwaita", features = ["v1_6"] }
+bytemuck = { version = "1.25.2", features = ["derive"] }
+libloading = "0.9.1"
+lexopt = "0.3.2"
+log = "0.4.35"
+quick-xml = "0.42.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+zip = { version = "9.8.2", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+# Windows only (viewer window, Explorer thumbnail handler).
+glutin = { version = "0.32.3", default-features = false, features = ["wgl", "egl"] }
+glutin-winit = { version = "0.5.0", default-features = false, features = ["wgl", "egl"] }
+raw-window-handle = "0.6.2"
+windows = "0.61.3"
+windows-core = "0.61.2"
+winit = { version = "0.30.12", default-features = false, features = ["rwh_06"] }
+
+[workspace.lints.rust]
+# `deny` (not `forbid`) so the viewer's GL module can opt in; every other crate forbids it.
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+# Pixel/geometry math casts between f32/u32/usize all over the place; checked by tests instead.
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+module_name_repetitions = "allow"
+many_single_char_names = "allow"
+similar_names = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = 3
+
+# Tests parse/render real models; keep them fast in debug builds.
+[profile.dev.package."*"]
+opt-level = 2
+[profile.test]
+opt-level = 1
