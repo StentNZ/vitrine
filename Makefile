@@ -12,7 +12,7 @@ BINDIR  := $(DESTDIR)$(PREFIX)/bin
 DATADIR := $(DESTDIR)$(PREFIX)/share
 APP_ID  := io.github.stentnz.Vitrine
 
-.PHONY: all build test lint fmt install uninstall deb windows release clean refresh-thumbnails
+.PHONY: all build test lint fmt install uninstall deb windows release icons clean refresh-thumbnails
 
 all: build
 
@@ -73,6 +73,10 @@ release: lint test deb windows
 	cp $(WIN_DIR)/vitrine-setup.exe $(DIST)/vitrine-$(VERSION)-setup.exe
 	cp $(WIN_DIR)/vitrine.exe $(DIST)/vitrine-$(VERSION)-portable.exe
 	cd $(DIST) && sha256sum * > SHA256SUMS && cat SHA256SUMS
+
+# Regenerate the Windows .ico from the SVG icon (needs librsvg2-bin, python3-pil).
+icons:
+	python3 tools/make-icon.py
 
 # Forget cached (and failed) thumbnails so Nautilus regenerates them.
 refresh-thumbnails:

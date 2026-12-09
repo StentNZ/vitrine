@@ -87,6 +87,10 @@ make windows    # target/x86_64-pc-windows-gnu/release: vitrine.exe, vitrine-set
 make release    # lint, тесты, .deb и Windows-файлы в target/dist + SHA256SUMS
 ```
 
+Значок: исходник — `data/icons/io.github.stentnz.Vitrine.svg`; после его правки
+`make icons` пересобирает `data/icons/vitrine.ico` для Windows (нужны `librsvg2-bin` и
+`python3-pil`).
+
 Для разработки на Windows то же самое скриптами:
 
 ```powershell

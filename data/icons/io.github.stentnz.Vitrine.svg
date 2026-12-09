@@ -1,8 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <!-- Isometric cube on a build plate -->
-  <path d="M10 92 64 120 118 92 64 64Z" fill="#3d3846"/>
-  <path d="M64 12 108 34 64 56 20 34Z" fill="#ffbe6f"/>
-  <path d="M20 34 64 56 64 108 20 86Z" fill="#e66100"/>
-  <path d="M108 34 64 56 64 108 108 86Z" fill="#f6a24a"/>
-  <path d="M64 56v52M20 34l44 22 44-22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Vitrine: a model on a pedestal in a lit showcase. -->
+  <defs>
+    <linearGradient id="vitrine-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a5fb4"/>
+      <stop offset="1" stop-color="#0b2e5c"/>
+    </linearGradient>
+    <linearGradient id="vitrine-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vitrine-spot" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="vitrine-tile">
+      <rect x="8" y="8" width="112" height="112" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <!-- Showcase tile with a spotlight beam and a pool of light on the floor -->
+  <rect x="8" y="8" width="112" height="112" rx="20" fill="url(#vitrine-bg)"/>
+  <g clip-path="url(#vitrine-tile)">
+    <path d="M48 8h32l22 84H26Z" fill="url(#vitrine-beam)"/>
+    <ellipse cx="64" cy="96" rx="40" ry="9" fill="url(#vitrine-spot)"/>
+  </g>
+
+  <!-- Pedestal -->
+  <path d="M40 92h48l-4 16H44Z" fill="#deddda"/>
+  <rect x="38" y="88" width="52" height="6" rx="2" fill="#fff"/>
+
+  <!-- The model: an isometric cube -->
+  <ellipse cx="64" cy="90" rx="26" ry="4" fill="#000" opacity=".25"/>
+  <path d="M64 42 86 53 64 64 42 53Z" fill="#ffbe6f"/>
+  <path d="M42 53 64 64V88L42 77Z" fill="#e66100"/>
+  <path d="M86 53 64 64V88L86 77Z" fill="#f6a24a"/>
+  <path d="M64 64V88M42 53 64 64 86 53" fill="none" stroke="#fff" stroke-opacity=".45"
+        stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Subtle rim so the tile edge reads on dark backgrounds -->
+  <rect x="8.5" y="8.5" width="111" height="111" rx="19.5" fill="none" stroke="#fff" stroke-opacity=".15"/>
 </svg>
